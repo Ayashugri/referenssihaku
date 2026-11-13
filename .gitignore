@@ -1,0 +1,26 @@
+# --- Salaisuudet: API-avaimet EIVÄT koskaan mene GitHubiin ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- Välitulokset, jotka voidaan aina laskea uudelleen ---
+# (huom: .gitignoressa kommentti toimii vain rivin alussa)
+# tallennetut embedding-vektorit:
+data/*.npy
+# siivottu data, joka tuotetaan src/clean.py:llä:
+data/projektit_clean.csv
+
+# --- Käyttöjärjestelmä / editori ---
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,20 @@
+# --- Data ja laskenta ---
+pandas>=2.0          # taulukkodatan käsittely ja siivous (vaihe 3)
+numpy>=1.26          # vektorit ja kosinisamankaltaisuus (vaihe 4)
+
+# --- Embeddingit (vaihe 4) ---
+# Paikallinen, monikielinen malli: toimii suomeksi eikä vaadi API-avainta.
+sentence-transformers>=3.0
+
+# --- Kielimalli (vaihe 5) ---
+# Kumpi tahansa riittää, valinta tehdään .env-tiedostossa.
+anthropic>=0.40      # Anthropic Claude
+openai>=1.40         # Azure OpenAI (sama kirjasto, eri asetukset)
+python-dotenv>=1.0   # lukee .env-tiedoston ympäristömuuttujiksi
+
+# --- Arviointi ja käyttöliittymä (vaiheet 6–7) ---
+tabulate>=0.9        # tulostaa tulokset siistinä taulukkona
+streamlit>=1.38      # yksinkertainen web-käyttöliittymä
+
+# --- Testaus ---
+pytest>=8.0
