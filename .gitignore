@@ -17,6 +17,7 @@ venv/
 # (huom: .gitignoressa kommentti toimii vain rivin alussa)
 # tallennetut embedding-vektorit:
 data/*.npy
+data/*.npz
 # siivottu data, joka tuotetaan src/clean.py:llä:
 data/projektit_clean.csv
 
