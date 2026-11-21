@@ -25,3 +25,6 @@ data/projektit_clean.csv
 .DS_Store
 .vscode/
 .idea/
+
+# Claude-sovelluksen paikalliset asetukset
+.claude/

@@ -1,0 +1,9 @@
+# Streamlitin asetukset tälle projektille.
+
+[browser]
+# Ei lähetetä käyttötilastoja Streamlitille.
+gatherUsageStats = false
+
+[server]
+# Sovellus näkyy vain omalla koneella, ei lähiverkossa tai internetissä.
+address = "localhost"
