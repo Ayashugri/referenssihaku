@@ -1,6 +1,6 @@
 # --- Salaisuudet: API-avaimet EIVÄT koskaan mene GitHubiin ---
 .env
-.env.*
+.env*
 !.env.example
 
 # --- Python ---

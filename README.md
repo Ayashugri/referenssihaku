@@ -1,0 +1,237 @@
+# Referenssihaku-agentti
+
+**[Suomeksi](#suomeksi) · [In English](#in-english)**
+
+> ⚠️ **Kaikki data on kuvitteellista esimerkkidataa.** Projektit, kaupungit ja luvut on keksitty tätä harjoitustyötä varten, eivätkä ne kuvaa minkään yrityksen todellisia hankkeita.
+>
+> ⚠️ **All data is fictional sample data.** The projects, figures and descriptions were invented for this exercise and do not describe any real company's work.
+
+---
+
+## Suomeksi
+
+### Ongelma
+
+Tarjouksiin tarvitaan referenssejä: aiempia projekteja, jotka muistuttavat tarjottavaa työtä. Sopivien referenssien etsiminen kymmenistä tai sadoista projekteista on hidasta, ja pelkkä hakusanahaku ei löydä projekteja, joissa sama asia on sanottu eri sanoin.
+
+### Ratkaisu
+
+Käyttäjä kirjoittaa tarjouspyynnön kuvauksen, esimerkiksi *"ratapihan peruskorjaus, projektinjohto, 2026"*. Työkalu:
+
+1. **hakee** 5 sisällöltään lähintä projektia semanttisella haulla,
+2. **valitsee** kielimallilla 3 parasta ja perustelee valinnat suomeksi,
+3. **kirjoittaa** tarjoukseen valmiin referenssikappaleen.
+
+Kielimalli saa käyttää vain haun antamia projekteja. Koodi tarkistaa, ettei malli keksi projekteja.
+
+### Arkkitehtuuri
+
+```
+data/projektit.csv  (51 riviä, tahallisia virheitä)
+        │
+        ▼
+ src/clean.py ── korjaa merkistön, tekstit, numerot, kaksoiskappaleet,
+        │        puuttuvat arvot ja raportoi korjaukset
+        ▼
+data/projektit_clean.csv  (50 projektia)
+        │
+        ▼
+ src/search.py ── e5-embeddingit (paikallinen malli, ei API-avainta)
+        │         + kosinisamankaltaisuus (numpy)
+        ▼
+  5 ehdokasta ──────────────────────────────┐
+        │                                   │
+        ▼                                   ▼
+ src/agent.py ── kielimalli (Claude tai    app.py (Streamlit)
+        │        Azure OpenAI, valinta      näyttää haun aina,
+        │        .env-tiedostossa)          LLM-osion avaimella
+        ▼
+  JSON-skeema → tarkistus: valitut id:t ⊆ ehdokkaat
+        │
+        ▼
+  3 referenssiä + perustelut + referenssikappale
+```
+
+| Tiedosto | Tehtävä |
+|---|---|
+| `src/clean.py` | Datan siivous pandasilla, yksi funktio per virhetyyppi |
+| `src/search.py` | Semanttinen haku: embeddingit ja kosinisamankaltaisuus |
+| `src/agent.py` | Kielimallin ohjaus, JSON-vastaus ja hallusinaatiotarkistus |
+| `tests/eval.py` | Arviointi: 10 testikyselyä, recall@5 ja osumat@3 |
+| `tests/test_*.py` | Yksikkötestit (24 kpl), ilman API-kutsuja |
+| `app.py` | Streamlit-käyttöliittymä |
+
+### Mittaustulokset
+
+Arviointi: 10 testikyselyä, joille oikeat projektit päätettiin etukäteen datan perusteella. Kyselyt on muotoiltu eri sanoin kuin projektien kuvaukset.
+
+- **recall@5**: kuinka suuri osa oikeista projekteista on haun 5 ehdokkaan joukossa.
+- **osumat@3**: kuinka moni käyttäjälle näytetyistä kolmesta on oikea, suhteessa parhaaseen mahdolliseen.
+
+| Menetelmä | recall@5 | osumat@3 |
+|---|---|---|
+| Haku, lähtötaso (`paraphrase-multilingual-MiniLM-L12-v2`) | 0.69 | 0.58 |
+| **Haku (`multilingual-e5-small`)** | **0.82** | **0.83** |
+| Haku + LLM | ei vielä ajettu | ei vielä ajettu |
+
+Tulokset ovat komennon `python -m tests.eval` tuloste. Haku + LLM -rivi puuttuu, koska vertailu vaatii maksullisen API-avaimen, eikä sitä ole vielä ajettu. Lukuja ei ole arvioitu tai keksitty.
+
+**Mallin valinta:** ensimmäinen, yleiskäyttöinen malli jätti kyselyn *"ratapihan peruskorjaus, projektinjohto, 2026"* parhaan osuman (P001) sijalle 33. Hakuun koulutettu e5-malli nosti sen sijalle 1. Arviointi vahvisti eron: recall@5 nousi 0.69:stä 0.82:een.
+
+**Siivous:** 51 riviä → 50 projektia, 11 korjausta (merkistö, kirjoitusasu, desimaalipilkku, kaksoiskappale, puuttuvat arvot). Puuttuvia arvoja ei keksitty: laajuus jätettiin tyhjäksi ja tekstikentät merkittiin "ei tiedossa".
+
+### Käyttö
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python -m src.clean                     # siivoa data
+python -m src.search "koulun sisäilmakorjaus"   # haku komentoriviltä
+python -m pytest tests/ -v              # yksikkötestit
+python -m tests.eval                    # arviointi (ilmainen)
+streamlit run app.py                    # käyttöliittymä
+```
+
+Kielimalliosio vaatii API-avaimen: kopioi `.env.example` nimelle `.env` ja täytä avain. Sen jälkeen:
+
+```bash
+python -m src.agent "ratapihan peruskorjaus, projektinjohto, 2026"
+python -m tests.eval --llm              # arviointi myös LLM:llä (maksullinen)
+```
+
+Hakumalli (noin 450 Mt) ladataan Hugging Facesta ensimmäisellä käyttökerralla.
+
+### Rajoitukset
+
+- **Pieni ja kuvitteellinen data:** 50 projektia. Tulokset eivät kerro, miten työkalu toimisi oikealla, laajemmalla aineistolla.
+- **Pieni testijoukko:** 10 kyselyä. Yksi kysely muuttaa keskiarvoa 0.1 verran, joten pienet erot voivat olla sattumaa.
+- **Sama tekijä datalle ja testeille:** oikeat vastaukset on päättänyt sama henkilö, joka teki datan. Oikeassa käytössä ne pitäisi määrittää alan asiantuntijan kanssa.
+- **Haku + LLM -vertailu puuttuu:** kielimalliosio on testattu valemallilla, mutta oikealla mallilla mittaamatta.
+- **Hallusinaatiotarkistus kattaa id:t, ei tekstiä:** koodi varmistaa, että valitut projektit ovat ehdokkaiden joukossa, mutta ei tarkista jokaista referenssikappaleen lausetta. Teksti on tarkistettava ennen käyttöä.
+- **Haku ei erota kaikkia käsitteitä:** esimerkiksi kyselyssä "talousveden hankinta" ensimmäiseksi nousi jätevesiprojekti.
+
+### Jatkokehitys
+
+1. Aja haku + LLM -arviointi ja lisää tulokset taulukkoon.
+2. Hybridihaku: yhdistä embeddingit ja avainsanahaku (esim. BM25), jotta täsmälliset termit painavat enemmän.
+3. Suodattimet: toimiala, vuosi, rooli ja laajuus hakua rajaamaan.
+4. Laajempi testijoukko, jonka oikeat vastaukset määrittää alan asiantuntija.
+5. Lauseiden tarkistus: varmista, että jokainen referenssikappaleen väite löytyy lähdedatasta.
+6. Vektoritietokanta (esim. pgvector), jos projekteja on tuhansia.
+
+---
+
+## In English
+
+### Problem
+
+Tenders need references: past projects that resemble the work being bid for. Finding suitable references among dozens or hundreds of projects is slow, and plain keyword search misses projects where the same thing is described in different words.
+
+### Solution
+
+The user types a short description of the call for tenders, e.g. *"ratapihan peruskorjaus, projektinjohto, 2026"* (railway yard renovation, project management, 2026). The tool:
+
+1. **retrieves** the 5 most similar projects using semantic search,
+2. **selects** the 3 best with a language model and justifies the choice in Finnish,
+3. **writes** a reference paragraph ready to paste into the tender.
+
+The language model may only use the projects returned by the search. The code verifies that the model does not invent projects.
+
+### Architecture
+
+```
+data/projektit.csv  (51 rows, deliberate errors)
+        │
+        ▼
+ src/clean.py ── fixes encoding, text, numbers, duplicates,
+        │        missing values, and reports every fix
+        ▼
+data/projektit_clean.csv  (50 projects)
+        │
+        ▼
+ src/search.py ── e5 embeddings (local model, no API key)
+        │         + cosine similarity (numpy)
+        ▼
+  5 candidates ─────────────────────────────┐
+        │                                   │
+        ▼                                   ▼
+ src/agent.py ── language model (Claude    app.py (Streamlit)
+        │        or Azure OpenAI, chosen    always shows search,
+        │        in .env)                   LLM section with a key
+        ▼
+  JSON schema → check: selected ids ⊆ candidates
+        │
+        ▼
+  3 references + justifications + reference paragraph
+```
+
+| File | Purpose |
+|---|---|
+| `src/clean.py` | Data cleaning with pandas, one function per error type |
+| `src/search.py` | Semantic search: embeddings and cosine similarity |
+| `src/agent.py` | Prompting, JSON output and hallucination check |
+| `tests/eval.py` | Evaluation: 10 test queries, recall@5 and hits@3 |
+| `tests/test_*.py` | Unit tests (24), no API calls |
+| `app.py` | Streamlit user interface |
+
+### Results
+
+Evaluation: 10 test queries whose correct projects were decided in advance from the data. The queries are worded differently from the project descriptions.
+
+- **recall@5**: share of the correct projects found among the 5 search candidates.
+- **hits@3** (`osumat@3`): how many of the 3 projects shown to the user are correct, relative to the best possible.
+
+| Method | recall@5 | hits@3 |
+|---|---|---|
+| Search, baseline (`paraphrase-multilingual-MiniLM-L12-v2`) | 0.69 | 0.58 |
+| **Search (`multilingual-e5-small`)** | **0.82** | **0.83** |
+| Search + LLM | not run yet | not run yet |
+
+The figures are the output of `python -m tests.eval`. The Search + LLM row is missing because the comparison needs a paid API key and has not been run yet. No figures have been estimated or invented.
+
+**Model choice:** the first, general-purpose model ranked the best match (P001) for *"ratapihan peruskorjaus, projektinjohto, 2026"* at position 33. The retrieval-trained e5 model ranked it first. The evaluation confirmed the difference: recall@5 rose from 0.69 to 0.82.
+
+**Cleaning:** 51 rows → 50 projects, 11 fixes (encoding, spelling, decimal comma, duplicate, missing values). Missing values were not invented: project size was left empty and text fields were marked "ei tiedossa" (unknown).
+
+### Usage
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python -m src.clean                     # clean the data
+python -m src.search "koulun sisäilmakorjaus"   # search from the command line
+python -m pytest tests/ -v              # unit tests
+python -m tests.eval                    # evaluation (free)
+streamlit run app.py                    # user interface
+```
+
+The language-model step needs an API key: copy `.env.example` to `.env` and fill in the key. Then:
+
+```bash
+python -m src.agent "ratapihan peruskorjaus, projektinjohto, 2026"
+python -m tests.eval --llm              # evaluation including the LLM (paid)
+```
+
+The search model (about 450 MB) is downloaded from Hugging Face on first use.
+
+### Limitations
+
+- **Small, fictional dataset:** 50 projects. The results do not show how the tool would perform on real, larger data.
+- **Small test set:** 10 queries. One query moves the average by 0.1, so small differences may be noise.
+- **Same author for data and tests:** the correct answers were chosen by the person who created the data. In real use they should be defined with a domain expert.
+- **No Search + LLM comparison yet:** the language-model step is tested with a fake model but not measured with a real one.
+- **Hallucination check covers ids, not text:** the code verifies that the selected projects are among the candidates, but does not check every sentence of the reference paragraph. The text must be reviewed before use.
+- **Search does not separate all concepts:** for example, for "talousveden hankinta" (drinking water supply) a wastewater project ranked first.
+
+### Future work
+
+1. Run the Search + LLM evaluation and add the results to the table.
+2. Hybrid search: combine embeddings with keyword search (e.g. BM25) so that exact terms weigh more.
+3. Filters: sector, year, role and size to narrow the search.
+4. A larger test set with correct answers defined by a domain expert.
+5. Sentence-level checking: verify that every claim in the reference paragraph is found in the source data.
+6. A vector database (e.g. pgvector) if there are thousands of projects.

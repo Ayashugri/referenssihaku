@@ -24,7 +24,7 @@ SIIVOTTU = PROJEKTIN_JUURI / "data" / "projektit_clean.csv"
 VEKTORIT = PROJEKTIN_JUURI / "data" / "embeddings.npz"
 
 # Monikielinen malli, joka on koulutettu nimenomaan hakuun (kysymys -> vastaus).
-# Pieni (~470 Mt) ja ajetaan paikallisesti, joten API-avainta ei tarvita eikä
+# Pieni (~450 Mt) ja ajetaan paikallisesti, joten API-avainta ei tarvita eikä
 # data lähde koneelta.
 MALLI = "intfloat/multilingual-e5-small"
 
