@@ -110,16 +110,18 @@ Hakumalli (noin 450 Mt) ladataan Hugging Facesta ensimmäisellä käyttökerrall
 - **Sama tekijä datalle ja testeille:** oikeat vastaukset on päättänyt sama henkilö, joka teki datan. Oikeassa käytössä ne pitäisi määrittää alan asiantuntijan kanssa.
 - **Haku + LLM -vertailu puuttuu:** kielimalliosio on testattu valemallilla, mutta oikealla mallilla mittaamatta.
 - **Hallusinaatiotarkistus kattaa id:t, ei tekstiä:** koodi varmistaa, että valitut projektit ovat ehdokkaiden joukossa, mutta ei tarkista jokaista referenssikappaleen lausetta. Teksti on tarkistettava ennen käyttöä.
-- **Haku ei erota kaikkia käsitteitä:** esimerkiksi kyselyssä "talousveden hankinta" ensimmäiseksi nousi jätevesiprojekti.
+- **Haku ei erota kaikkia käsitteitä:** esimerkiksi kyselyssä "talousveden hankinta" ensimmäiseksi nousi jätevesiprojekti. Kyselyssä "terveyskeskus" rautatieaseman matkakeskus (P009) sai saman pisteen (0.830) kuin sairaalaprojekti (P026), luultavasti yhteisen sanan "keskus" takia. Siksi kiinteä pistekynnys ei erottelisi oikeita ja vääriä osumia.
+- **Haku ei osaa vastata "ei löytynyt":** se palauttaa aina 5 projektia. Kyselyyn "uimahalli", jolle datassa ei ole yhtään sopivaa projektia, tuli 5 aiheeseen liittymätöntä projektia (pisteet 0.784–0.801). Koska kielimallin ohje vaatii valitsemaan tasan 3, malli joutuisi tällöin valitsemaan sopimattomia referenssejä.
 
 ### Jatkokehitys
 
 1. Aja haku + LLM -arviointi ja lisää tulokset taulukkoon.
-2. Hybridihaku: yhdistä embeddingit ja avainsanahaku (esim. BM25), jotta täsmälliset termit painavat enemmän.
-3. Suodattimet: toimiala, vuosi, rooli ja laajuus hakua rajaamaan.
-4. Laajempi testijoukko, jonka oikeat vastaukset määrittää alan asiantuntija.
-5. Lauseiden tarkistus: varmista, että jokainen referenssikappaleen väite löytyy lähdedatasta.
-6. Vektoritietokanta (esim. pgvector), jos projekteja on tuhansia.
+2. Salli kielimallin valita 0–3 projektia ja vastata "ei sopivia referenssejä", kun mikään ehdokas ei vastaa tarjouspyyntöä. Lisää arviointiin kyselyitä, joihin oikea vastaus on "ei mitään".
+3. Hybridihaku: yhdistä embeddingit ja avainsanahaku (esim. BM25), jotta täsmälliset termit painavat enemmän.
+4. Suodattimet: toimiala, vuosi, rooli ja laajuus hakua rajaamaan.
+5. Laajempi testijoukko, jonka oikeat vastaukset määrittää alan asiantuntija.
+6. Lauseiden tarkistus: varmista, että jokainen referenssikappaleen väite löytyy lähdedatasta.
+7. Vektoritietokanta (esim. pgvector), jos projekteja on tuhansia.
 
 ---
 
@@ -225,13 +227,15 @@ The search model (about 450 MB) is downloaded from Hugging Face on first use.
 - **Same author for data and tests:** the correct answers were chosen by the person who created the data. In real use they should be defined with a domain expert.
 - **No Search + LLM comparison yet:** the language-model step is tested with a fake model but not measured with a real one.
 - **Hallucination check covers ids, not text:** the code verifies that the selected projects are among the candidates, but does not check every sentence of the reference paragraph. The text must be reviewed before use.
-- **Search does not separate all concepts:** for example, for "talousveden hankinta" (drinking water supply) a wastewater project ranked first.
+- **Search does not separate all concepts:** for example, for "talousveden hankinta" (drinking water supply) a wastewater project ranked first. For "terveyskeskus" (health centre), a railway travel centre (P009) scored the same (0.830) as a hospital project (P026), probably because of the shared word "keskus" (centre). A fixed score threshold would therefore not separate right and wrong matches.
+- **Search cannot answer "nothing found":** it always returns 5 projects. For "uimahalli" (swimming hall), which has no matching project in the data, it returned 5 unrelated projects (scores 0.784–0.801). Because the prompt requires the model to pick exactly 3, the model would then have to pick unsuitable references.
 
 ### Future work
 
 1. Run the Search + LLM evaluation and add the results to the table.
-2. Hybrid search: combine embeddings with keyword search (e.g. BM25) so that exact terms weigh more.
-3. Filters: sector, year, role and size to narrow the search.
-4. A larger test set with correct answers defined by a domain expert.
-5. Sentence-level checking: verify that every claim in the reference paragraph is found in the source data.
-6. A vector database (e.g. pgvector) if there are thousands of projects.
+2. Let the model pick 0–3 projects and answer "no suitable references" when no candidate matches the request. Add evaluation queries whose correct answer is "none".
+3. Hybrid search: combine embeddings with keyword search (e.g. BM25) so that exact terms weigh more.
+4. Filters: sector, year, role and size to narrow the search.
+5. A larger test set with correct answers defined by a domain expert.
+6. Sentence-level checking: verify that every claim in the reference paragraph is found in the source data.
+7. A vector database (e.g. pgvector) if there are thousands of projects.
