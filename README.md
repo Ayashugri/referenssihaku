@@ -6,6 +6,11 @@
 >
 > ⚠️ **All data is fictional sample data.** The projects, figures and descriptions were invented for this exercise and do not describe any real company's work.
 
+
+https://github.com/user-attachments/assets/3a6d642e-a037-4cc8-a8e1-840d7685fcec
+
+
+
 ---
 
 ## Suomeksi
