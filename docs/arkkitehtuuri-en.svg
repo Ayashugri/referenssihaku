@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 700" width="1240" height="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="Reference search: workflow">
+<defs><pattern id="pisteet" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#d3d6dd"/></pattern><filter id="varjo" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity=".10"/></filter><marker id="nuoli" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9aa0ab"/></marker></defs>
+<rect width="1240" height="700" rx="18" fill="#f4f5f8"/>
+<rect width="1240" height="700" rx="18" fill="url(#pisteet)"/>
+<text x="36" y="48" font-size="22" font-weight="700" fill="#2d2f36">Reference search: workflow</text>
+<text x="36" y="96" font-size="12.5" font-weight="700" letter-spacing="1" fill="#8a8f9a">1 · PREPARATION  (run once)</text>
+<g filter="url(#varjo)"><rect x="60" y="110" width="92" height="92" rx="14" fill="#ffffff" stroke="#c4c7cf" stroke-width="2"/></g><g transform="translate(86.0 136.0)"><path d="M10 4h14l8 8v24H10z" fill="none" stroke="#2e9e5b" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 4v8h8" fill="none" stroke="#2e9e5b" stroke-width="2.6" stroke-linejoin="round"/><path d="M15 20h12M15 25h12M15 30h8" stroke="#2e9e5b" stroke-width="2.4" stroke-linecap="round"/></g><text x="106.0" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2f36">Raw data</text><text x="106.0" y="242" text-anchor="middle" font-size="12.5" fill="#6b6f7a">projektit.csv · 51 rows</text>
+<g filter="url(#varjo)"><rect x="260" y="110" width="92" height="92" rx="14" fill="#ffffff" stroke="#c4c7cf" stroke-width="2"/></g><g transform="translate(286.0 136.0)"><path d="M18 6l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#0f9aa8"/><path d="M31 24l1.6 4.4L37 30l-4.4 1.6L31 36l-1.6-4.4L25 30l4.4-1.6z" fill="#0f9aa8" opacity=".75"/></g><text x="306.0" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2f36">Cleaning</text><text x="306.0" y="242" text-anchor="middle" font-size="12.5" fill="#6b6f7a">clean.py · 11 fixes</text>
+<g filter="url(#varjo)"><rect x="460" y="110" width="92" height="92" rx="14" fill="#ffffff" stroke="#c4c7cf" stroke-width="2"/></g><g transform="translate(486.0 136.0)"><rect x="5" y="8" width="30" height="24" rx="3" fill="none" stroke="#3a6fd8" stroke-width="2.6"/><path d="M5 16h30M5 24h30M15 8v24M25 8v24" stroke="#3a6fd8" stroke-width="2"/></g><text x="506.0" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2f36">Clean data</text><text x="506.0" y="242" text-anchor="middle" font-size="12.5" fill="#6b6f7a">50 projects</text>
+<g filter="url(#varjo)"><rect x="660" y="110" width="92" height="92" rx="14" fill="#ffffff" stroke="#c4c7cf" stroke-width="2"/></g><g transform="translate(686.0 136.0)"><circle cx="9" cy="31" r="3" fill="#8a4fd6"/><path d="M9 31L31 9M9 31l25-6M9 31l6-25" stroke="#8a4fd6" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="9" r="3" fill="#8a4fd6"/><circle cx="34" cy="25" r="3" fill="#8a4fd6"/><circle cx="15" cy="6" r="3" fill="#8a4fd6"/></g><text x="706.0" y="224" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2f36">Embeddings</text><text x="706.0" y="242" text-anchor="middle" font-size="12.5" fill="#6b6f7a">e5-small · local</text>
+<path d="M157 156.0C205.5 156.0 205.5 156.0 254 156.0" fill="none" stroke="#9aa0ab" stroke-width="2.4" marker-end="url(#nuoli)"/>
+<path d="M357 156.0C405.5 156.0 405.5 156.0 454 156.0" fill="none" stroke="#9aa0ab" stroke-width="2.4" marker-end="url(#nuoli)"/>
+<path d="M557 156.0C605.5 156.0 605.5 156.0 654 156.0" fill="none" stroke="#9aa0ab" stroke-width="2.4" marker-end="url(#nuoli)"/>
+<circle cx="152" cy="156.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="352" cy="156.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="260" cy="156.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="552" cy="156.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="460" cy="156.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="752" cy="156.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="660" cy="156.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<text x="36" y="321" font-size="12.5" font-weight="700" letter-spacing="1" fill="#8a8f9a">2 · EVERY CALL FOR TENDERS</text>
+<g filter="url(#varjo)"><path d="M106.0 365h32.0a14 14 0 0 1 14 14v64a14 14 0 0 1 -14 14h-32.0a46.0 46.0 0 0 1 0 -92z" fill="#ffffff" stroke="#c4c7cf" stroke-width="2"/></g><g transform="translate(86.0 391.0)"><path d="M23 3L9 23h10l-2 14 14-20H21z" fill="#f08a24"/></g><text x="106.0" y="479" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2f36">Tender request</text><text x="106.0" y="497" text-anchor="middle" font-size="12.5" fill="#6b6f7a">user's description</text>
+<g filter="url(#varjo)"><rect x="250" y="365" width="92" height="92" rx="14" fill="#ffffff" stroke="#c4c7cf" stroke-width="2"/></g><g transform="translate(276.0 391.0)"><circle cx="17" cy="17" r="10" fill="none" stroke="#3a6fd8" stroke-width="3"/><path d="M24.5 24.5L35 35" stroke="#3a6fd8" stroke-width="3.4" stroke-linecap="round"/></g><text x="296.0" y="479" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2f36">Search</text><text x="296.0" y="497" text-anchor="middle" font-size="12.5" fill="#6b6f7a">cosine · 5 candidates</text>
+<g filter="url(#varjo)"><rect x="440" y="365" width="92" height="92" rx="14" fill="#ffffff" stroke="#c4c7cf" stroke-width="2"/></g><g transform="translate(466.0 391.0)"><path d="M6 20h9M15 20l9-10h10M15 20l9 10h10" fill="none" stroke="#2e9e5b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="20" r="3" fill="#2e9e5b"/></g><text x="486.0" y="479" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2f36">API key?</text><text x="486.0" y="497" text-anchor="middle" font-size="12.5" fill="#6b6f7a">in the .env file</text>
+<g filter="url(#varjo)"><rect x="650" y="365" width="92" height="92" rx="14" fill="#ffffff" stroke="#c4c7cf" stroke-width="2"/></g><g transform="translate(676.0 391.0)"><path d="M6 8h28v19H18l-8 7v-7H6z" fill="none" stroke="#d97757" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 11l1.8 4.4 4.4 1.6-4.4 1.6L20 23l-1.8-4.4L13.8 17l4.4-1.6z" fill="#d97757"/></g><text x="696.0" y="479" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2f36">Language model</text><text x="696.0" y="497" text-anchor="middle" font-size="12.5" fill="#6b6f7a">picks 3 · writes</text>
+<g filter="url(#varjo)"><rect x="850" y="365" width="92" height="92" rx="14" fill="#ffffff" stroke="#c4c7cf" stroke-width="2"/></g><g transform="translate(876.0 391.0)"><path d="M20 4l13 5v10c0 8-6 14-13 17C13 33 7 27 7 19V9z" fill="none" stroke="#2e9e5b" stroke-width="2.6" stroke-linejoin="round"/><path d="M14 19l4.5 4.5L27 15" fill="none" stroke="#2e9e5b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text x="896.0" y="479" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2f36">Validation</text><text x="896.0" y="497" text-anchor="middle" font-size="12.5" fill="#6b6f7a">ids in candidates?</text>
+<g filter="url(#varjo)"><rect x="1050" y="365" width="92" height="92" rx="14" fill="#ffffff" stroke="#c4c7cf" stroke-width="2"/></g><g transform="translate(1076.0 391.0)"><rect x="7" y="5" width="26" height="30" rx="3" fill="none" stroke="#2d2f36" stroke-width="2.6"/><path d="M12 13h3M12 20h3M12 27h3" stroke="#2d2f36" stroke-width="3" stroke-linecap="round"/><path d="M19 13h9M19 20h9M19 27h6" stroke="#2d2f36" stroke-width="2.4" stroke-linecap="round"/></g><text x="1096.0" y="479" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2f36">Result</text><text x="1096.0" y="497" text-anchor="middle" font-size="12.5" fill="#6b6f7a">3 references + paragraph</text>
+<g filter="url(#varjo)"><rect x="650" y="540" width="92" height="92" rx="14" fill="#ffffff" stroke="#c4c7cf" stroke-width="2" stroke-dasharray="6 4"/></g><g transform="translate(676.0 566.0)"><path d="M8 11h24M8 20h24M8 29h24" stroke="#8a8f9a" stroke-width="2.8" stroke-linecap="round"/></g><text x="696.0" y="654" text-anchor="middle" font-size="15" font-weight="700" fill="#2d2f36">Search results only</text><text x="696.0" y="672" text-anchor="middle" font-size="12.5" fill="#6b6f7a">5 projects, no text</text>
+<path d="M706.0 250C706.0 312 296.0 275 296.0 357" fill="none" stroke="#8a4fd6" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#nuoli)"/>
+<path d="M157 411.0C200.5 411.0 200.5 411.0 244 411.0" fill="none" stroke="#9aa0ab" stroke-width="2.4" marker-end="url(#nuoli)"/>
+<path d="M347 411.0C390.5 411.0 390.5 411.0 434 411.0" fill="none" stroke="#9aa0ab" stroke-width="2.4" marker-end="url(#nuoli)"/>
+<path d="M537 395C590.5 395 590.5 411.0 644 411.0" fill="none" stroke="#9aa0ab" stroke-width="2.4" marker-end="url(#nuoli)"/>
+<path d="M537 427C590.5 427 590.5 586.0 644 586.0" fill="none" stroke="#9aa0ab" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#nuoli)"/>
+<text x="546" y="387" font-size="12" font-weight="700" fill="#2e9e5b">yes</text>
+<text x="540" y="469" font-size="12" font-weight="700" fill="#c0504d">no</text>
+<path d="M747 411.0C795.5 411.0 795.5 411.0 844 411.0" fill="none" stroke="#9aa0ab" stroke-width="2.4" marker-end="url(#nuoli)"/>
+<path d="M947 411.0C995.5 411.0 995.5 411.0 1044 411.0" fill="none" stroke="#9aa0ab" stroke-width="2.4" marker-end="url(#nuoli)"/>
+<text x="896.0" y="351" text-anchor="middle" font-size="11.5" fill="#c0504d">error if an id is invented</text>
+<circle cx="152" cy="411.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="342" cy="411.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="742" cy="411.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="942" cy="411.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="250" cy="411.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="440" cy="411.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="650" cy="411.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="850" cy="411.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="1050" cy="411.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="650" cy="586.0" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="532" cy="395" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<circle cx="532" cy="427" r="5" fill="#ffffff" stroke="#9aa0ab" stroke-width="2"/>
+<g filter="url(#varjo)"><rect x="880" y="92" width="320" height="150" rx="10" fill="#fff4bf" stroke="#ecd77a"/></g>
+<text x="898" y="124" font-size="15" font-weight="700" fill="#5c4b00">Measured (10 test queries)</text>
+<text x="898" y="154" font-size="14" font-weight="700" fill="#3d3200" xml:space="preserve">recall@5: 0.69 → 0.82</text>
+<text x="898" y="175" font-size="14" font-weight="400" fill="#7a6a1f" xml:space="preserve">   (switch to e5 model)</text>
+<text x="898" y="196" font-size="14" font-weight="700" fill="#3d3200" xml:space="preserve">hits@3: 0.83 → 0.90</text>
+<text x="898" y="217" font-size="14" font-weight="400" fill="#7a6a1f" xml:space="preserve">   (language model, one run)</text>
+<text x="1204" y="678" text-anchor="end" font-size="12" fill="#8a8f9a">Claude or Azure OpenAI · chosen in .env · fictional data</text>
+</svg>
